@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite3
+backend/media/
+backend/staticfiles/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Env & IDE
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/

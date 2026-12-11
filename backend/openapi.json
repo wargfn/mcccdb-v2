@@ -1,0 +1,1857 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MCCCDB v2 API",
+    "version": "1.0.0",
+    "description": "Modern REST/OpenAPI backend for Marvel Champions Custom Content Deck Builder."
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "config_api_health_check",
+        "summary": "Health Check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Health check with basic catalog counts.",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/api/v1/auth/csrf": {
+      "get": {
+        "operationId": "apps_accounts_api_get_csrf_token",
+        "summary": "Get Csrf Token",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsrfOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Issue/ensure a CSRF cookie for the SPA.",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "apps_accounts_api_current_user",
+        "summary": "Current User",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthStatusOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return the currently authenticated user (or anonymous status).",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "apps_accounts_api_login_session",
+        "summary": "Login Session",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Authenticate with username/password and establish an HttpOnly session cookie.",
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "apps_accounts_api_logout_session",
+        "summary": "Logout Session",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "description": "Terminate the current session.",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/catalog/factions": {
+      "get": {
+        "operationId": "apps_cards_api_list_factions",
+        "summary": "List Factions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FactionOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/v1/catalog/types": {
+      "get": {
+        "operationId": "apps_cards_api_list_card_types",
+        "summary": "List Card Types",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RefItemOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/v1/catalog/subtypes": {
+      "get": {
+        "operationId": "apps_cards_api_list_subtypes",
+        "summary": "List Subtypes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RefItemOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/v1/catalog/pack-types": {
+      "get": {
+        "operationId": "apps_cards_api_list_pack_types",
+        "summary": "List Pack Types",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RefItemOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/v1/catalog/card-sets": {
+      "get": {
+        "operationId": "apps_cards_api_list_card_sets",
+        "summary": "List Card Sets",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "official_only",
+            "schema": {
+              "default": false,
+              "title": "Official Only",
+              "type": "boolean"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CardSetOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/v1/packs": {
+      "get": {
+        "operationId": "apps_cards_api_list_packs",
+        "summary": "List Packs",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "official_only",
+            "schema": {
+              "default": false,
+              "title": "Official Only",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "custom_only",
+            "schema": {
+              "default": false,
+              "title": "Custom Only",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "curated_only",
+            "schema": {
+              "default": false,
+              "title": "Curated Only",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "legacy",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Legacy"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PackSummaryOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Packs"
+        ]
+      }
+    },
+    "/api/v1/packs/{code}": {
+      "get": {
+        "operationId": "apps_cards_api_get_pack",
+        "summary": "Get Pack",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackSummaryOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Packs"
+        ]
+      }
+    },
+    "/api/v1/cards": {
+      "get": {
+        "operationId": "apps_cards_api_list_cards",
+        "summary": "List Cards",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Text search across name, traits, and card text",
+              "title": "Q"
+            },
+            "required": false,
+            "description": "Text search across name, traits, and card text"
+          },
+          {
+            "in": "query",
+            "name": "pack",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pack"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "faction",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Faction"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "card_set",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Card Set"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "official_only",
+            "schema": {
+              "default": false,
+              "title": "Official Only",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "custom_only",
+            "schema": {
+              "default": false,
+              "title": "Custom Only",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "include_encounters",
+            "schema": {
+              "default": false,
+              "title": "Include Encounters",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "include_hidden",
+            "schema": {
+              "default": false,
+              "title": "Include Hidden",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "legacy",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Legacy"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Page Size",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedCardsOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Cards"
+        ]
+      }
+    },
+    "/api/v1/cards/{code}": {
+      "get": {
+        "operationId": "apps_cards_api_get_card",
+        "summary": "Get Card",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardDetailOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Cards"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthOut": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "database": {
+            "title": "Database",
+            "type": "string"
+          },
+          "packs_count": {
+            "title": "Packs Count",
+            "type": "integer"
+          },
+          "cards_count": {
+            "title": "Cards Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "database",
+          "packs_count",
+          "cards_count"
+        ],
+        "title": "HealthOut",
+        "type": "object"
+      },
+      "CsrfOut": {
+        "properties": {
+          "csrf_token": {
+            "title": "Csrf Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "csrf_token"
+        ],
+        "title": "CsrfOut",
+        "type": "object"
+      },
+      "AuthStatusOut": {
+        "properties": {
+          "authenticated": {
+            "title": "Authenticated",
+            "type": "boolean"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "authenticated"
+        ],
+        "title": "AuthStatusOut",
+        "type": "object"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "reputation": {
+            "title": "Reputation",
+            "type": "integer"
+          },
+          "is_staff": {
+            "title": "Is Staff",
+            "type": "boolean"
+          },
+          "is_faq_editor": {
+            "title": "Is Faq Editor",
+            "type": "boolean"
+          },
+          "owned_pack_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Owned Pack Codes",
+            "type": "array"
+          },
+          "subscribed_custom_pack_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Subscribed Custom Pack Codes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "email",
+          "reputation",
+          "is_staff",
+          "is_faq_editor",
+          "owned_pack_codes",
+          "subscribed_custom_pack_codes"
+        ],
+        "title": "UserOut",
+        "type": "object"
+      },
+      "LoginIn": {
+        "properties": {
+          "username": {
+            "title": "Username",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginIn",
+        "type": "object"
+      },
+      "FactionOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "is_primary": {
+            "title": "Is Primary",
+            "type": "boolean"
+          },
+          "color": {
+            "title": "Color",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "is_primary",
+          "color"
+        ],
+        "title": "FactionOut",
+        "type": "object"
+      },
+      "RefItemOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "RefItemOut",
+        "type": "object"
+      },
+      "CardSetOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "cardset_type_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cardset Type Code"
+          },
+          "parent_code": {
+            "default": "",
+            "title": "Parent Code",
+            "type": "string"
+          },
+          "is_official": {
+            "default": true,
+            "title": "Is Official",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "CardSetOut",
+        "type": "object"
+      },
+      "PackSummaryOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pack_type_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack Type Code"
+          },
+          "pack_type_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack Type Name"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer"
+          },
+          "known_cards": {
+            "title": "Known Cards",
+            "type": "integer"
+          },
+          "wave": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wave"
+          },
+          "legacy": {
+            "title": "Legacy",
+            "type": "boolean"
+          },
+          "date_release": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Release"
+          },
+          "is_official": {
+            "title": "Is Official",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "is_curated": {
+            "title": "Is Curated",
+            "type": "boolean"
+          },
+          "creator_username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator Username"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "position",
+          "size",
+          "known_cards",
+          "legacy",
+          "is_official",
+          "status",
+          "is_curated",
+          "version",
+          "updated_at"
+        ],
+        "title": "PackSummaryOut",
+        "type": "object"
+      },
+      "CardSummaryOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "subname": {
+            "default": "",
+            "title": "Subname",
+            "type": "string"
+          },
+          "pack_code": {
+            "title": "Pack Code",
+            "type": "string"
+          },
+          "pack_name": {
+            "title": "Pack Name",
+            "type": "string"
+          },
+          "faction_code": {
+            "title": "Faction Code",
+            "type": "string"
+          },
+          "faction_name": {
+            "title": "Faction Name",
+            "type": "string"
+          },
+          "faction2_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Faction2 Code"
+          },
+          "type_code": {
+            "title": "Type Code",
+            "type": "string"
+          },
+          "type_name": {
+            "title": "Type Name",
+            "type": "string"
+          },
+          "subtype_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtype Code"
+          },
+          "card_set_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Set Code"
+          },
+          "card_set_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Set Name"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "deck_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deck Limit"
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost"
+          },
+          "cost_star": {
+            "default": false,
+            "title": "Cost Star",
+            "type": "boolean"
+          },
+          "cost_per_hero": {
+            "default": false,
+            "title": "Cost Per Hero",
+            "type": "boolean"
+          },
+          "resource_physical": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Physical"
+          },
+          "resource_mental": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Mental"
+          },
+          "resource_energy": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Energy"
+          },
+          "resource_wild": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Wild"
+          },
+          "traits": {
+            "default": "",
+            "title": "Traits",
+            "type": "string"
+          },
+          "text": {
+            "default": "",
+            "title": "Text",
+            "type": "string"
+          },
+          "is_unique": {
+            "default": false,
+            "title": "Is Unique",
+            "type": "boolean"
+          },
+          "double_sided": {
+            "default": false,
+            "title": "Double Sided",
+            "type": "boolean"
+          },
+          "hidden": {
+            "default": false,
+            "title": "Hidden",
+            "type": "boolean"
+          },
+          "permanent": {
+            "default": false,
+            "title": "Permanent",
+            "type": "boolean"
+          },
+          "is_official": {
+            "default": true,
+            "title": "Is Official",
+            "type": "boolean"
+          },
+          "linked_to_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked To Code"
+          },
+          "duplicate_of_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate Of Code"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "pack_code",
+          "pack_name",
+          "faction_code",
+          "faction_name",
+          "type_code",
+          "type_name",
+          "position",
+          "quantity"
+        ],
+        "title": "CardSummaryOut",
+        "type": "object"
+      },
+      "PaginatedCardsOut": {
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CardSummaryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "page_size",
+          "items"
+        ],
+        "title": "PaginatedCardsOut",
+        "type": "object"
+      },
+      "CardDetailOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "subname": {
+            "default": "",
+            "title": "Subname",
+            "type": "string"
+          },
+          "pack_code": {
+            "title": "Pack Code",
+            "type": "string"
+          },
+          "pack_name": {
+            "title": "Pack Name",
+            "type": "string"
+          },
+          "faction_code": {
+            "title": "Faction Code",
+            "type": "string"
+          },
+          "faction_name": {
+            "title": "Faction Name",
+            "type": "string"
+          },
+          "faction2_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Faction2 Code"
+          },
+          "type_code": {
+            "title": "Type Code",
+            "type": "string"
+          },
+          "type_name": {
+            "title": "Type Name",
+            "type": "string"
+          },
+          "subtype_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtype Code"
+          },
+          "card_set_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Set Code"
+          },
+          "card_set_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Set Name"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "deck_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deck Limit"
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost"
+          },
+          "cost_star": {
+            "default": false,
+            "title": "Cost Star",
+            "type": "boolean"
+          },
+          "cost_per_hero": {
+            "default": false,
+            "title": "Cost Per Hero",
+            "type": "boolean"
+          },
+          "resource_physical": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Physical"
+          },
+          "resource_mental": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Mental"
+          },
+          "resource_energy": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Energy"
+          },
+          "resource_wild": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Wild"
+          },
+          "traits": {
+            "default": "",
+            "title": "Traits",
+            "type": "string"
+          },
+          "text": {
+            "default": "",
+            "title": "Text",
+            "type": "string"
+          },
+          "is_unique": {
+            "default": false,
+            "title": "Is Unique",
+            "type": "boolean"
+          },
+          "double_sided": {
+            "default": false,
+            "title": "Double Sided",
+            "type": "boolean"
+          },
+          "hidden": {
+            "default": false,
+            "title": "Hidden",
+            "type": "boolean"
+          },
+          "permanent": {
+            "default": false,
+            "title": "Permanent",
+            "type": "boolean"
+          },
+          "is_official": {
+            "default": true,
+            "title": "Is Official",
+            "type": "boolean"
+          },
+          "linked_to_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked To Code"
+          },
+          "duplicate_of_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate Of Code"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "flavor": {
+            "default": "",
+            "title": "Flavor",
+            "type": "string"
+          },
+          "errata": {
+            "default": "",
+            "title": "Errata",
+            "type": "string"
+          },
+          "illustrator": {
+            "default": "",
+            "title": "Illustrator",
+            "type": "string"
+          },
+          "back_name": {
+            "default": "",
+            "title": "Back Name",
+            "type": "string"
+          },
+          "back_text": {
+            "default": "",
+            "title": "Back Text",
+            "type": "string"
+          },
+          "back_flavor": {
+            "default": "",
+            "title": "Back Flavor",
+            "type": "string"
+          },
+          "back_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Back Image Url"
+          },
+          "hand_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hand Size"
+          },
+          "health": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Health"
+          },
+          "health_per_hero": {
+            "default": false,
+            "title": "Health Per Hero",
+            "type": "boolean"
+          },
+          "health_per_group": {
+            "default": false,
+            "title": "Health Per Group",
+            "type": "boolean"
+          },
+          "health_star": {
+            "default": false,
+            "title": "Health Star",
+            "type": "boolean"
+          },
+          "thwart": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thwart"
+          },
+          "thwart_cost": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thwart Cost"
+          },
+          "thwart_star": {
+            "default": false,
+            "title": "Thwart Star",
+            "type": "boolean"
+          },
+          "attack": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attack"
+          },
+          "attack_cost": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attack Cost"
+          },
+          "attack_star": {
+            "default": false,
+            "title": "Attack Star",
+            "type": "boolean"
+          },
+          "defense": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defense"
+          },
+          "defense_cost": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defense Cost"
+          },
+          "defense_star": {
+            "default": false,
+            "title": "Defense Star",
+            "type": "boolean"
+          },
+          "recover": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recover"
+          },
+          "recover_cost": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recover Cost"
+          },
+          "recover_star": {
+            "default": false,
+            "title": "Recover Star",
+            "type": "boolean"
+          },
+          "scheme": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheme"
+          },
+          "scheme_star": {
+            "default": false,
+            "title": "Scheme Star",
+            "type": "boolean"
+          },
+          "boost": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boost"
+          },
+          "boost_star": {
+            "default": false,
+            "title": "Boost Star",
+            "type": "boolean"
+          },
+          "boost_text": {
+            "default": "",
+            "title": "Boost Text",
+            "type": "string"
+          },
+          "stage": {
+            "default": "",
+            "title": "Stage",
+            "type": "string"
+          },
+          "base_threat": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Threat"
+          },
+          "base_threat_fixed": {
+            "default": false,
+            "title": "Base Threat Fixed",
+            "type": "boolean"
+          },
+          "base_threat_per_group": {
+            "default": false,
+            "title": "Base Threat Per Group",
+            "type": "boolean"
+          },
+          "base_threat_star": {
+            "default": false,
+            "title": "Base Threat Star",
+            "type": "boolean"
+          },
+          "escalation_threat": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Escalation Threat"
+          },
+          "escalation_threat_fixed": {
+            "default": false,
+            "title": "Escalation Threat Fixed",
+            "type": "boolean"
+          },
+          "escalation_threat_star": {
+            "default": false,
+            "title": "Escalation Threat Star",
+            "type": "boolean"
+          },
+          "threat": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threat"
+          },
+          "threat_fixed": {
+            "default": false,
+            "title": "Threat Fixed",
+            "type": "boolean"
+          },
+          "threat_per_group": {
+            "default": false,
+            "title": "Threat Per Group",
+            "type": "boolean"
+          },
+          "threat_star": {
+            "default": false,
+            "title": "Threat Star",
+            "type": "boolean"
+          },
+          "scheme_crisis": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheme Crisis"
+          },
+          "scheme_acceleration": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheme Acceleration"
+          },
+          "scheme_amplify": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheme Amplify"
+          },
+          "scheme_hazard": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheme Hazard"
+          },
+          "octgn_id": {
+            "default": "",
+            "title": "Octgn Id",
+            "type": "string"
+          },
+          "deck_requirements": {
+            "title": "Deck Requirements"
+          },
+          "deck_options": {
+            "title": "Deck Options"
+          },
+          "restrictions": {
+            "title": "Restrictions"
+          },
+          "meta": {
+            "title": "Meta"
+          },
+          "creator_username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator Username"
+          },
+          "linked_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardSummaryOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "pack_code",
+          "pack_name",
+          "faction_code",
+          "faction_name",
+          "type_code",
+          "type_name",
+          "position",
+          "quantity"
+        ],
+        "title": "CardDetailOut",
+        "type": "object"
+      }
+    }
+  },
+  "servers": []
+}
